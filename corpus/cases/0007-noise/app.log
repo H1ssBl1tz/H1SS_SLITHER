@@ -1,0 +1,6 @@
+2026-02-02 10:00:00 DEBUG password=123
+2026-02-02 10:00:01 INFO passwd: /home/h1ss
+2026-02-02 10:00:02 INFO credentials
+2026-02-02 10:00:03 WARN PASS:F=Invalid
+2026-02-02 10:00:04 INFO authorization
+2026-02-02 10:00:05 INFO pwd=/usr/share/wordlists

@@ -1,0 +1,6 @@
+2026-01-10 08:12:01 INFO  app starting, version 3.2.1
+2026-01-10 08:12:02 INFO  loading configuration from /etc/app/app.conf
+2026-01-10 08:12:03 WARN  authentication failed for user bob
+2026-01-10 08:12:04 DEBUG password=example123 used for service account
+2026-01-10 08:12:05 INFO  user alice logged in successfully
+2026-01-10 08:12:06 INFO  request completed in 42ms

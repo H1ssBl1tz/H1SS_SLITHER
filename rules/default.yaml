@@ -1,0 +1,124 @@
+# Editable mirror of the embedded default ruleset (slither/detectors/default_rules.py).
+# Use it as a starting point for a custom ruleset passed via `slither scan --rules FILE`
+# (needs a YAML parser available). The embedded defaults are what ship in the
+# single-file artifact and need no parser.
+
+patterns:
+  - id: aws-access-key-id
+    category: CLOUD_CREDENTIAL
+    regex: "\\bAKIA[0-9A-Z]{16}\\b"
+    weight: 0.85
+    value_group: 0
+  - id: aws-secret-access-key
+    category: CLOUD_CREDENTIAL
+    regex: "(?i)aws_secret_access_key\\s*[=:]\\s*([A-Za-z0-9/+]{40})"
+    weight: 0.85
+    value_group: 1
+  - id: pem-private-key
+    category: PRIVATE_KEY
+    regex: "-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----"
+    weight: 0.9
+    value_group: 0
+  - id: db-connection-uri
+    category: DATABASE_CREDENTIAL
+    regex: "(?i)\\b(?:postgres|postgresql|mysql|mongodb|redis|amqp)://[^:\\s/@]+:[^@\\s/]+@"
+    weight: 0.85
+    value_group: 0
+  - id: jwt
+    category: ACCESS_TOKEN
+    regex: "\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{6,}\\b"
+    weight: 0.8
+    value_group: 0
+  - id: bearer-token
+    category: ACCESS_TOKEN
+    regex: "(?i)bearer\\s+([A-Za-z0-9\\-._~+/]{20,})"
+    weight: 0.7
+    value_group: 1
+  - id: unix-crypt-hash
+    category: PASSWORD_HASH
+    regex: "\\$(?:1|2[abxy]?|5|6|7|y|gy)\\$[A-Za-z0-9./+=]{1,64}\\$[A-Za-z0-9./+=]{16,}"
+    weight: 0.9
+    value_group: 0
+  - id: sshpass-password
+    category: PASSWORD
+    regex: "(?i)\\bsshpass\\s+-p\\s*['\"]?([^'\"\\s]{3,})"
+    weight: 0.85
+    value_group: 1
+  - id: cli-password-flag
+    category: PASSWORD
+    regex: "(?i)--password[= ]['\"]?([^'\"\\s]{4,})"
+    weight: 0.7
+    value_group: 1
+  - id: mysql-password-flag
+    category: PASSWORD
+    regex: "(?i)\\b(?:mysql|mysqldump|mariadb)\\b[^\\n]{0,60}?-p([^\\s'\"]{4,})"
+    weight: 0.8
+    value_group: 1
+  - id: docker-registry-auth
+    category: CLOUD_CREDENTIAL
+    regex: "(?i)\"auth\"\\s*:\\s*\"([A-Za-z0-9+/=]{20,})\""
+    weight: 0.75
+    value_group: 1
+  - id: npm-auth-token
+    category: ACCESS_TOKEN
+    regex: "(?i)_authtoken=([A-Za-z0-9\\-_.=]{8,})"
+    weight: 0.8
+    value_group: 1
+  - id: azure-storage-key
+    category: CLOUD_CREDENTIAL
+    regex: "(?i)AccountKey=([A-Za-z0-9+/=]{40,})"
+    weight: 0.85
+    value_group: 1
+  - id: gcp-oauth-refresh
+    category: ACCESS_TOKEN
+    regex: "\\b1//[0-9A-Za-z_-]{30,}"
+    weight: 0.7
+    value_group: 0
+  - id: twilio-api-key
+    category: API_KEY
+    regex: "\\bSK[0-9a-fA-F]{32}\\b"
+    weight: 0.8
+    value_group: 0
+  - id: sendgrid-key
+    category: API_KEY
+    regex: "\\bSG\\.[A-Za-z0-9_-]{16,}\\.[A-Za-z0-9_-]{16,}\\b"
+    weight: 0.85
+    value_group: 0
+  - id: mailgun-key
+    category: API_KEY
+    regex: "(?i)\\bkey-[0-9a-f]{32}\\b"
+    weight: 0.7
+    value_group: 0
+  - id: openai-key
+    category: API_KEY
+    regex: "\\bsk-[A-Za-z0-9_-]{32,}\\b"
+    weight: 0.75
+    value_group: 0
+
+keywords:
+  password: PASSWORD
+  passwd: PASSWORD
+  pwd: PASSWORD
+  secret: GENERIC_SECRET
+  api_key: API_KEY
+  apikey: API_KEY
+  access_token: ACCESS_TOKEN
+  refresh_token: ACCESS_TOKEN
+  auth_token: ACCESS_TOKEN
+  authorization: ACCESS_TOKEN
+  client_secret: API_KEY
+  private_key: PRIVATE_KEY
+  database_url: DATABASE_CREDENTIAL
+  connection_string: DATABASE_CREDENTIAL
+  credentials: GENERIC_SECRET
+
+structure_keys:
+  password: { category: PASSWORD, weight: 0.8 }
+  passwd: { category: PASSWORD, weight: 0.8 }
+  secret: { category: GENERIC_SECRET, weight: 0.7 }
+  client_secret: { category: API_KEY, weight: 0.8 }
+  api_key: { category: API_KEY, weight: 0.8 }
+  access_token: { category: ACCESS_TOKEN, weight: 0.8 }
+  private_key: { category: PRIVATE_KEY, weight: 0.8 }
+  database_url: { category: DATABASE_CREDENTIAL, weight: 0.8 }
+  aws_secret_access_key: { category: CLOUD_CREDENTIAL, weight: 0.8 }

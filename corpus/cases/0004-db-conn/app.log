@@ -1,0 +1,5 @@
+2026-01-13 09:00:00 INFO  connecting to database
+2026-01-13 09:00:00 DEBUG DATABASE_URL=postgres://appuser:s3cr3tP4ss@db.internal:5432/appdb
+2026-01-13 09:00:01 INFO  connection pool ready (size 10)
+2026-01-13 09:00:02 INFO  migration check passed
+2026-01-13 09:00:03 INFO  ready to serve

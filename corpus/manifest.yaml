@@ -1,0 +1,151 @@
+# H1SS SLITHER validation corpus manifest.
+#
+# Single source of truth for the labelled cases. The Phase 1 evaluation script
+# compares findings against this file to compute precision and recall. In Phase 0
+# it is used to confirm every case loads and that the crawler/scanner read them.
+#
+# All credentials below are 100% synthetic (inactive example keys, generated PEM).
+# "mode" is the permission applied inside the test tmpdir, never on the system.
+
+- id: "0001"
+  file: cases/0001-plain-password/app.log
+  format: text
+  mode: "0644"
+  expected:
+    - line: 4
+      category: PASSWORD
+      is_secret: true
+    - line: 3
+      is_secret: false   # "authentication failed" is a log message, not a leak
+
+- id: "0002"
+  file: cases/0002-aws-key/service.log
+  format: text
+  mode: "0600"
+  expected:
+    - line: 3
+      category: CLOUD_CREDENTIAL
+      is_secret: true
+    - line: 4
+      category: CLOUD_CREDENTIAL
+      is_secret: true
+
+- id: "0003"
+  file: cases/0003-pem-key/deploy.log
+  format: text
+  mode: "0644"
+  expected:
+    - line: 3
+      category: PRIVATE_KEY
+      is_secret: true
+
+- id: "0004"
+  file: cases/0004-db-conn/app.log
+  format: text
+  mode: "0640"
+  expected:
+    - line: 2
+      category: DATABASE_CREDENTIAL
+      is_secret: true
+
+- id: "0005"
+  file: cases/0005-negatives/app.log
+  format: text
+  mode: "0644"
+  expected:
+    - line: 1
+      is_secret: false   # UUID
+    - line: 2
+      is_secret: false   # sha256 hash
+    - line: 3
+      is_secret: false   # "password reset email", no value
+    - line: 5
+      is_secret: false   # "token rotated", no value
+    - line: 6
+      is_secret: false   # high-entropy cache key, not a secret
+
+- id: "0006"
+  file: cases/0006-rotated-gz/app.log.1.gz
+  format: gz
+  mode: "0644"
+  expected:
+    - line: 2
+      category: ACCESS_TOKEN
+      is_secret: true     # github token in a rotated+compressed log
+    - line: 4
+      is_secret: false    # "authentication failed"
+
+- id: "0007"
+  file: cases/0007-noise/app.log
+  format: text
+  mode: "0644"
+  expected:
+    - line: 1
+      is_secret: false    # password=123 (trivial numeric)
+    - line: 2
+      is_secret: false    # passwd: /home/h1ss (path, not a secret)
+    - line: 3
+      is_secret: false    # the word "credentials" alone
+    - line: 4
+      is_secret: false    # PASS:F=Invalid (auth-outcome fragment)
+    - line: 5
+      is_secret: false    # the word "authorization" alone
+    - line: 6
+      is_secret: false    # pwd=/usr/share/wordlists (path)
+
+- id: "0008"
+  file: cases/0008-shadow-hash/backup.log
+  format: text
+  mode: "0640"
+  expected:
+    - line: 2
+      category: PASSWORD_HASH
+      is_secret: true     # sha512crypt hash leaked in a backup log
+    - line: 1
+      is_secret: false
+    - line: 3
+      is_secret: false
+
+- id: "0009"
+  file: cases/0009-shell-history/.bash_history
+  format: text
+  mode: "0600"
+  expected:
+    - line: 2
+      category: PASSWORD
+      is_secret: true     # sshpass -p inline password
+    - line: 4
+      category: PASSWORD
+      is_secret: true     # mysqldump -p inline password
+    - line: 1
+      is_secret: false
+    - line: 5
+      is_secret: false
+
+- id: "0011"
+  file: cases/0011-kubeconfig/.kube/config
+  format: text
+  mode: "0600"
+  expected:
+    - line: 6
+      category: ACCESS_TOKEN
+      is_secret: true     # kube token (found via .kube/config path)
+    - line: 1
+      is_secret: false
+
+- id: "0012"
+  file: cases/0012-cloud/app.log
+  format: text
+  mode: "0644"
+  expected:
+    - line: 1
+      category: CLOUD_CREDENTIAL
+      is_secret: true     # azure storage account key
+    - line: 2
+      category: API_KEY
+      is_secret: true     # twilio api key
+    - line: 3
+      category: API_KEY
+      is_secret: true     # sendgrid key
+    - line: 4
+      is_secret: false    # "signature verified"

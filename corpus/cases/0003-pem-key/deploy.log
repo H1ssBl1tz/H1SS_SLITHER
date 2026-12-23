@@ -1,0 +1,9 @@
+2026-01-12 14:30:00 INFO  deploy pipeline started
+2026-01-12 14:30:01 ERROR failed to load key, dumping to log for debug:
+-----BEGIN RSA PRIVATE KEY-----
+MIIBOgIBAAJBAKj34GkxFhD90vcNLYLInFEX6Ppy1tPf9Cnzj4p4WGeKLs1Pt8Qu
+KUpRKfFLfRYC9AIKjbJTWit+CqvjWYzvQwECAwEAAQJAfake0keyFORtestingONLY
+notARealKeyJustSyntheticMaterialForTheCorpusDoNotUseAnywhereXXXXXX
+-----END RSA PRIVATE KEY-----
+2026-01-12 14:30:02 INFO  retrying with managed key
+2026-01-12 14:30:03 INFO  deploy finished

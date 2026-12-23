@@ -1,0 +1,4 @@
+2026-02-04 azure DefaultEndpointsProtocol=https;AccountName=stg;AccountKey=YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXowMTIzNDU2Nzg5QUJDREVGRw==;EndpointSuffix=core.windows.net
+2026-02-04 twilio client SKf0e1d2c3b4a5968778695a4b3c2d1e0f initialized
+2026-02-04 sendgrid SG.aaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb loaded
+2026-02-04 request signature verified ok
